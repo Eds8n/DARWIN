@@ -4,7 +4,9 @@ Est-ce qu’un humanoïde peut apprendre à se déplacer si on lui donne simplem
 
 Le projet est écrit en **Python**. **NumPy** sert aux calculs du réseau et à la manipulation des génomes. **Gymnasium** relie le programme à l’environnement `Humanoid-v5`, et **MuJoCo** simule le corps et ses contacts avec le sol.
 
-[Voir une vidéo de DARWIN en simulation](https://raw.githubusercontent.com/Eds8n/420-5G4-projet-A26/8d6d76c1058ca0f32655bfc10068e0e144adddca/content/Projet/remises/darwin/images/humanoide.webm)
+![Humanoïde de DARWIN en mouvement dans le simulateur MuJoCo](images/darwin-demo.gif)
+
+[Voir la vidéo complète](https://raw.githubusercontent.com/Eds8n/420-5G4-projet-A26/8d6d76c1058ca0f32655bfc10068e0e144adddca/content/Projet/remises/darwin/images/humanoide.webm)
 
 ## Comment ça fonctionne
 
@@ -41,6 +43,19 @@ python training.py --generations 5 --population 10 --genome genomes/depart.npy -
 ```
 
 Vous trouverez les résultats dans `essai1/scores.csv`. Avec un affichage graphique, lancez `python replay.py 5 --output essai1` pour voir le meilleur génome de la dernière génération.
+
+## Voir le site Hugo
+
+Le thème et le Dockerfile font partie du dépôt du cours. Pour retrouver la présentation complète des notes et des ateliers, clonez la branche de remise et lancez Hugo avec Docker.
+
+```bash
+git clone --branch darwin-remise --recurse-submodules https://github.com/Eds8n/420-5G4-projet-A26.git DARWIN-Hugo
+cd DARWIN-Hugo
+docker build -t hugo_relearn .
+docker run --rm -it -p 8080:8080 -v "$PWD:/src" -w /src hugo_relearn hugo server --bind 0.0.0.0 --port 8080
+```
+
+[Ouvrir DARWIN dans le site local](http://localhost:8080/420-5G4/projet/remises/darwin/).
 
 ## Explorer le dépôt
 
