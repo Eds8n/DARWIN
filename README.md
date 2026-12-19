@@ -1,45 +1,54 @@
-# DARWIN — Algorithmes génétiques et neuroévolution
+# DARWIN · Neuroévolution d’un humanoïde
 
-DARWIN est un projet de simulation où un réseau neuronal contrôle un humanoïde. Un algorithme génétique fait évoluer les paramètres du réseau à partir des résultats de chaque essai. Le projet utilise Python, Gymnasium et MuJoCo.
+Est-ce qu’un humanoïde peut apprendre à se déplacer si on lui donne simplement un corps, un réseau neuronal et une façon de mesurer ses progrès ? J’ai créé DARWIN pour explorer cette question dans le cadre de mon cours **Technologies émergentes des applications (420-5G4)** en Techniques de l’informatique au Collège Montmorency.
 
-## Le laboratoire
+Le projet est écrit en **Python**. **NumPy** sert aux calculs du réseau et à la manipulation des génomes. **Gymnasium** relie le programme à l’environnement `Humanoid-v5`, et **MuJoCo** simule le corps et ses contacts avec le sol.
 
-| Chapitre | Fichier à utiliser | Départ de l’entraînement |
-|---|---|---|
-| 1 · Évolution génétique | Compléter `exercice_01/evolution.py`. | Population aléatoire |
-| 2 · Réseau neuronal | Compléter `exercice_02/neural_network.py`. | Génome fourni dans `exercice_02/genomes/depart.npy` |
-| 3 · Entraînement (bonus) | Copier les deux fonctions expliquées dans le chapitre dans `exercice_03/training.py`. | Génome fourni dans `exercice_03/genomes/depart.npy` |
+[Voir une vidéo de DARWIN en simulation](https://raw.githubusercontent.com/Eds8n/420-5G4-projet-A26/8d6d76c1058ca0f32655bfc10068e0e144adddca/content/Projet/remises/darwin/images/humanoide.webm)
 
-Chaque exercice est indépendant. Les deux génomes de départ sont fournis. Les chapitres de l’atelier contiennent les explications, le code et les commandes d’entraînement et de replay.
+## Comment ça fonctionne
 
-## Démarrer sous Linux
+1. Le réseau lit les observations du robot et produit des commandes pour ses articulations.
+2. Le simulateur applique ces commandes et renvoie un nouvel état. La boucle se répète pendant l’essai.
+3. À la fin de l’essai, une fonction fitness attribue un score au génome. Un génome rassemble les poids et les biais du réseau.
+4. L’algorithme génétique sélectionne des parents, croise ou mute leurs génomes et évalue une nouvelle population. Les meilleurs génomes sont sauvegardés pour pouvoir revoir leurs mouvements.
 
-Depuis la racine du dépôt, ouvrez le dossier du laboratoire et préparez l’environnement Python.
+## Ce que j’ai observé
+
+Certaines expériences ont permis au robot de rester debout plus longtemps et de faire quelques pas en simulation. La marche stable et autonome reste à démontrer.
+
+Un résultat qui m’a marqué vient du bonus du laboratoire. Quand j’ai donné plus de poids à la distance dans la fitness, le meilleur score a augmenté alors que le déplacement et la durée sont restés identiques dans les deux essais courts. Depuis, je compare aussi les mesures physiques et les replays pour comprendre ce qui a changé dans le comportement.
+
+## Essayer le projet sous Linux
+
+Depuis la racine du dépôt, créez et activez un environnement Python.
 
 ```bash
-cd content/Projet/remises/darwin/laboratoire
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install numpy "gymnasium[mujoco]"
 ```
 
-Après avoir suivi le chapitre, placez-vous dans le dossier de l’exercice et lancez `python test_exercice.py`. Voici un exemple pour le premier exercice.
+Ces commandes lancent le chapitre bonus avec le corrigé et le génome fournis, dans un dossier temporaire.
 
 ```bash
-cd exercice_01
+essai_darwin=$(mktemp -d)
+cp -r laboratoire/exercice_03/. "$essai_darwin/"
+cp reference_enseignant/exercice_03/training.py "$essai_darwin/training.py"
+cd "$essai_darwin"
 python test_exercice.py
-python training.py --generations 100 --output essai1
-python replay.py 100 --output essai1
+python training.py --generations 5 --population 10 --genome genomes/depart.npy --output essai1
 ```
 
-Le dossier `essai1/` contient `scores.csv` et les meilleurs génomes sauvegardés. Utilisez un nouveau dossier pour chaque essai. La fenêtre du replay nécessite un affichage graphique.
+Vous trouverez les résultats dans `essai1/scores.csv`. Avec un affichage graphique, lancez `python replay.py 5 --output essai1` pour voir le meilleur génome de la dernière génération.
 
-## Organisation du projet
+## Explorer le dépôt
 
-- `atelier/` contient l’index du laboratoire et les trois chapitres Hugo.
-- `laboratoire/` contient les scripts et les génomes de départ pour les exercices.
-- `reference_enseignant/` contient les corrigés complets des trois exercices.
-- `simulation/` contient les expériences de recherche de DARWIN.
-- `notes-de-cours.md` et `veille-technologique.md` présentent les concepts et les références.
-
-Les exercices 1 et 2 utilisent le temps de survie comme fitness. Le bonus y ajoute le déplacement et une pénalité de terminaison. Pour interpréter les résultats, comparez la durée et le déplacement et observez le mouvement en replay.
+| Ressource | Contenu |
+|---|---|
+| [Notes de cours](notes-de-cours.md) | Les algorithmes génétiques, le réseau neuronal et la simulation. |
+| [Veille technologique](veille-technologique.md) | Les références consultées et la comparaison avec d’autres projets. |
+| [Atelier](atelier/_index.md) | Deux exercices guidés et un bonus sur la fitness et l’entraînement. |
+| [Laboratoire](laboratoire/) | Les scripts étudiants, les tests et les génomes de départ. |
+| [Corrigés](reference_enseignant/) | Les trois fichiers de référence du laboratoire. |
+| [Simulation](simulation/) | Les versions expérimentales de DARWIN. |
